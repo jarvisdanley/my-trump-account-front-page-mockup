@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mock-up: My Trump Account Tracker</title>
+<style>
+:root{
+  --navy:#04264f; --ocean:#063f8a; --water:#1b60b3; --blue:#0b57b0;
+  --sky:#6cc8f8; --aqua:#a4f1ee; --shallow:#def5f8; --apricot:#ffc7a1; --ink:#0a2547; --line:#a9d6e2;
+  --edge:max(20px,(100vw - 1240px)/2); --bar:60px;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:calc(var(--bar) + 16px);background:var(--ocean)}
+body{font:400 19px/1.5 -apple-system,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--navy);color:#fff}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+header :focus-visible,#hero :focus-visible,footer :focus-visible{outline-color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:20px;top:-80px;background:#fff;padding:10px 14px;z-index:9}.skip:focus{top:6px}
+h2{font-size:clamp(34px,4vw,56px);line-height:1.04;font-weight:700;letter-spacing:-.038em;text-wrap:balance}
+.nb{white-space:nowrap}
+.g1,.b .g0{display:none}.b .g1{display:inline}.b p.g1,.b div.g1{display:block}
+
+/* Header, as today */
+header{position:sticky;top:0;z-index:5;background:var(--ocean);color:#fff}
+.bar{display:flex;column-gap:16px;align-items:center;height:var(--bar);font-size:17px;padding-inline:var(--edge)}
+.name{font-weight:700;text-decoration:none;white-space:nowrap;line-height:44px}
+.indep{margin-right:auto;line-height:1.2}
+.mock{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid rgb(255 255 255/.6);border-radius:12px;font-size:15px;font-weight:600;white-space:nowrap}
+nav a{text-decoration:none}
+#nav{display:flex;gap:28px}
+#nav a{line-height:44px;min-width:44px}#nav a:hover{text-decoration:underline}
+.menu{display:none;height:44px;min-width:44px;padding-left:8px}
+
+/* Hero: one number, then the chart that ends on it */
+#hero{background:var(--ocean);color:#fff;overflow:clip}
+.top{display:grid;grid-template-columns:auto minmax(0,410px);justify-content:space-between;align-items:end;gap:20px 56px;padding:26px var(--edge) 0}
+h1{font-weight:700;font-size:clamp(26px,2.7vw,40px);line-height:1.12;letter-spacing:-.03em}
+h1 b{display:block;margin:.08em 0 0 -.03em;font-size:min(23.4vw,calc((100vw - 40px)/var(--em)));line-height:.94;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+h1 small{font-size:.44em;letter-spacing:-.03em}
+.free{font-size:25px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.whose{margin-top:8px;font-size:17px;line-height:1.4;text-wrap:pretty}
+.act{display:inline-block;min-height:52px;padding:13px 26px;border-radius:26px;line-height:26px;font-weight:700;text-decoration:none;background:var(--navy);color:#fff}
+.act:hover{background:var(--ocean)}
+#hero .act{margin-top:18px;background:#fff;color:var(--navy)}#hero .act:hover{background:var(--aqua)}
+
+.tools{display:grid;grid-template-columns:auto 1fr auto;gap:12px 32px;align-items:center;padding:32px var(--edge) 0}
+fieldset{border:0;padding:4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--water);border-radius:18px}
+fieldset label{position:relative}
+fieldset input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+fieldset span{display:grid;place-items:center;text-align:center;min-height:44px;padding:4px 16px;font-size:17px;line-height:1.15;font-weight:600;border-radius:14px;white-space:nowrap}
+fieldset label:hover input:not(:checked)+span,.ranges button:hover:not([aria-pressed=true]){background:var(--blue)}
+fieldset input:checked+span,.ranges [aria-pressed=true]{background:#fff;color:var(--navy)}
+fieldset input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.sum{font-size:17px;line-height:1.35;font-variant-numeric:tabular-nums}
+.sum b{font-weight:700}.sum span{white-space:nowrap}
+.sum svg{width:30px;height:4px;vertical-align:.24em;margin-right:7px}
+.ranges{display:flex;gap:2px}
+.ranges button{min-width:48px;height:44px;padding:0 10px;font-size:17px;font-weight:600;border-radius:14px}
+.ranges [hidden]{display:none}
+
+.stage{position:relative;height:clamp(330px,100svh - 454px,560px);--gut:96px;--head:70px;--foot:34px;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none;outline:0;font-variant-numeric:tabular-nums}
+.stage.g1,.b .stage.g0{display:none}
+.plot{position:absolute;left:0;right:var(--gut);top:var(--head);bottom:var(--foot)}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot path{vector-effect:non-scaling-stroke;fill:none}
+.lay{position:absolute;inset:0}
+.grid{stroke:#fff;stroke-width:1;opacity:.32}
+.rest{fill:var(--water)!important}.off{stroke:#fff;stroke-width:2;opacity:.6}
+.lit{clip-path:inset(-100px var(--cut,0%) -4px 0);color:var(--navy)}
+.lit .grid{stroke:var(--navy);opacity:.28}
+.on{stroke:#fff;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.put{stroke:currentColor;stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round;opacity:.85}
+.gift{stroke:var(--apricot);stroke-width:7;stroke-linecap:round}
+.plot span{position:absolute;white-space:nowrap;font-size:15px;line-height:20px;font-weight:500}
+.plot .y{left:calc(100% + 24px);margin-top:-10px}
+.plot .x{top:calc(100% + 9px)}
+.plot .x.mid{transform:translateX(-50%)}
+.plot .lab{font-size:17px;font-weight:700}
+.plot .lab.up{transform:translate(calc(-100% - 14px),-100%)}
+.plot .lab.in{margin-left:16px}
+.beam{position:absolute;width:2px;margin-left:-1px;bottom:0;background:#fff}
+.knob{position:absolute;width:24px;height:24px;margin:-12px;border-radius:50%;background:#fff;box-shadow:0 5px 16px rgb(3 27 60/.45)}
+.stage:focus-visible .knob{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 4px var(--navy)}
+.tag{position:absolute;transform:translate(-50%,calc(-100% - 19px));text-align:center;font-size:15px;line-height:18px;font-weight:600;white-space:nowrap;pointer-events:none}
+.tag b{display:block;font-size:21px;line-height:23px;letter-spacing:-.02em}
+.notes{display:flex;flex-wrap:wrap;gap:4px 32px;padding:12px var(--edge) 22px;font-size:17px;line-height:1.4}
+.notes b{font-weight:700}
+
+/* Committed: the dashed card means it has not arrived */
+.tiles{padding:16px;max-width:1720px;margin-inline:auto;display:grid;gap:16px}
+.card{border-radius:32px;padding:clamp(28px,3.4vw,52px);display:grid;grid-template-columns:5fr 7fr;gap:24px 64px;align-items:start;scroll-margin-top:calc(var(--bar) + 16px)}
+.later{border:2px dashed var(--water)}
+.later ul{list-style:none;padding:0}
+.later li{display:grid;grid-template-columns:168px 1fr;gap:0 20px;padding:18px 0;border-top:2px dashed #a9c6e6;align-items:baseline}
+.later li:first-child{border:0;padding-top:4px}
+.later .amt{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.later .amt small{font-size:19px;letter-spacing:-.01em}
+.later li b{display:block;font-size:21px;line-height:1.3;letter-spacing:-.01em}
+.later li p{font-size:18px;line-height:1.4}
+.close{margin-top:16px;max-width:24em;text-wrap:pretty}
+
+.wait{background:var(--sky);color:var(--navy);align-items:center}
+.wait h2+p{margin-top:16px;max-width:26em;text-wrap:pretty}
+.row p{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:600}
+.row b{font-size:30px;line-height:1.2;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.row+.row{margin-top:16px}
+.track{display:flex;gap:2px;height:44px;margin-top:6px}
+.track i{border-radius:4px;flex:none;background:var(--navy)}.track i+i{background:var(--water)}
+.key{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:17px}
+.key i{width:18px;height:18px;border-radius:4px;background:var(--navy)}.key i+span+i{margin-left:14px;background:var(--water)}
+.hist{margin-top:12px;font-weight:700}
+.wait a{display:inline-block;line-height:44px;font-weight:600}
+
+.claim{background:var(--shallow);color:var(--navy);grid-template-columns:1fr}
+.claim ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;counter-reset:s}
+.claim li{counter-increment:s;border-top:3px solid var(--navy);padding-top:18px;font-size:21px;line-height:1.4;text-wrap:pretty}
+.claim li::before{content:counter(s);display:block;font-size:44px;line-height:1;font-weight:700;letter-spacing:-.045em;margin-bottom:12px}
+.claim .act{justify-self:start;margin-top:6px}
+
+.more{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;padding:clamp(28px,3.4vw,52px) var(--edge) clamp(36px,4.4vw,68px)}
+.more a{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:78px;padding:12px 0;border-bottom:2px solid var(--line);font-size:25px;line-height:1.25;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.more a:hover{color:var(--blue)}
+.more a::after{content:"";flex:none;width:11px;height:11px;margin-right:4px;border:solid var(--blue);border-width:3px 3px 0 0;transform:rotate(45deg)}
+
+footer{background:var(--ocean);color:#fff;padding:36px var(--edge) 44px;font-size:17px}
+footer p{max-width:46em}footer p+p{margin-top:4px}
+
+@media (max-width:1280px){
+  :root{--bar:66px}
+  .bar{display:grid;grid-template-columns:1fr auto;grid-template-rows:36px 30px}
+  .name{margin-bottom:-8px}.indep{grid-area:2/1;align-self:start}#nav{grid-area:1/2/3/3}
+}
+@media (max-width:980px){
+  .top{grid-template-columns:1fr;gap:14px}
+  .tools{grid-template-columns:1fr auto}.tools fieldset{grid-column:1/-1;justify-self:start}
+  .stage{height:clamp(330px,100svh - 620px,560px)}
+  .card{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  :root{--bar:70px}
+  .bar{grid-template-rows:44px 26px;column-gap:4px}.name{margin:0}.indep{grid-area:2/1/3/3}
+  .menu{display:block;grid-area:1/2}
+  #nav{display:none;position:absolute;left:0;right:0;top:var(--bar);gap:0;flex-direction:column;background:var(--ocean);padding:4px var(--edge) 20px;box-shadow:0 24px 32px rgb(3 27 60/.3)}
+  .open #nav{display:flex}
+  #nav a{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:58px}
+}
+@media (min-width:981px){h1 b{font-size:min(12.6vw,21svh,190px,calc(100vw/var(--em)))}}
+@media (min-width:641px) and (max-width:980px){h1 b{font-size:min(20vw,150px)}}
+@media (max-width:640px){
+  body{font-size:18px;line-height:1.45}
+  .indep{display:flex;justify-content:space-between;align-items:center}.mock{margin-right:0}
+  .top{padding-top:10px;gap:17px}
+  .free{font-size:21px}.whose{margin-top:3px;line-height:1.35}
+  #hero .act{margin-top:12px;min-height:48px;padding:11px 24px}
+  .tools{padding-top:16px;gap:10px 8px}
+  .tools fieldset{justify-self:stretch}fieldset span{padding:4px 6px}
+  .sum{font-size:16px}.sum span{white-space:normal}.tools{grid-template-columns:minmax(0,1fr) auto}
+  .ranges button{min-width:44px;padding:0 6px}
+  .stage{--gut:78px;--head:58px;--foot:30px;height:clamp(270px,100svh - 508px,400px)}
+  .plot .y{left:calc(100% + 17px)}
+  .notes{padding-top:10px;padding-bottom:18px}
+  .tiles{padding:10px;gap:10px}
+  .card{border-radius:26px;padding:26px 22px;gap:16px}
+  h2{font-size:32px;line-height:1.06}
+  .later li{grid-template-columns:1fr;padding:14px 0}.later .amt{font-size:28px}.later li b{font-size:19px}.close{margin-top:10px}
+  .wait{gap:20px}.wait h2+p{margin-top:12px}.track{height:36px}.row b{font-size:28px}.row+.row{margin-top:12px}
+  .claim ol{grid-template-columns:1fr;gap:0}
+  .claim li{display:grid;grid-template-columns:44px 1fr;align-items:center;border-top:2px solid var(--line);padding:16px 0;font-size:19px}
+  .claim li:first-child{border:0;padding-top:2px}.claim li::before{margin:0}
+  .claim .act{justify-self:stretch;text-align:center;margin:0}
+  .more{grid-template-columns:1fr;padding:12px 32px 32px}.more a{font-size:20px;min-height:64px}
+  footer{padding-block:30px 36px}
+}
+@media (max-width:379px){.indep{font-size:15px}.mock{font-size:13px;margin-left:4px;padding:1px 7px}.name{letter-spacing:-.03em}fieldset span{font-size:14.5px;padding:4px 0;letter-spacing:-.035em}.sum{font-size:15px}.ranges button{padding:0 6px}.stage{--gut:70px}.plot .y{left:calc(100% + 15px)}.plot .y,.plot .x{font-size:14px}.plot .x:not(.mid){margin-left:-6px}.plot .lab{font-size:15px}}
+@media (max-height:480px){.stage{height:max(250px,100svh - var(--bar) - 12px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){fieldset input:checked+span,.ranges [aria-pressed=true]{outline:3px solid}}
+@media print{header{position:static}.menu,#nav,.act,.ranges{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}}
+.claim .still{margin:18px 0 0;font-weight:600}
+</style>
+<noscript><style>
+.js{display:none!important}
+body:has(#b:checked) .g0{display:none}body:has(#b:checked) .g1{display:inline}body:has(#b:checked) :is(p,div).g1{display:block}
+@media(max-width:860px){#nav{display:flex!important;position:static!important;grid-area:3/1/4/3!important;flex-flow:row wrap!important;gap:0 20px!important;padding:0!important;box-shadow:none!important}#nav a{font-size:17px!important;line-height:44px!important}.bar{height:auto!important;grid-template-rows:44px 26px auto!important}header{position:static!important}}
+</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="w0" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9f7f1"/><stop offset=".46" stop-color="#7fdcf6"/><stop offset="1" stop-color="#4fb2f1"/></linearGradient><linearGradient id="z0" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6cc8f8" stop-opacity=".5"/><stop offset="1" stop-color="#6cc8f8" stop-opacity="0"/></linearGradient><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9f7f1"/><stop offset=".46" stop-color="#7fdcf6"/><stop offset="1" stop-color="#4fb2f1"/></linearGradient><linearGradient id="z1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6cc8f8" stop-opacity=".5"/><stop offset="1" stop-color="#6cc8f8" stop-opacity="0"/></linearGradient></defs></svg>
+<a class="skip" href="#main">Skip to the page</a>
+<header id="header"><div class="bar">
+  <a class="name" href="#hero">My Trump Account Tracker</a>
+  <p class="indep"><span>Independent. Not a government site.</span> <span class="mock">Mock-up</span></p>
+  <nav id="nav" aria-label="Main"><a href="https://jarvisdanley.github.io/my-trump-account-tracker-preview/#what-is">What it is</a><a href="#claim">How to claim</a><a href="https://jarvisdanley.github.io/my-trump-account-tracker-preview/#learn">Who is giving</a><a href="https://jarvisdanley.github.io/my-trump-account-tracker-preview/#questions">Questions</a></nav>
+  <button type="button" class="menu js" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+
+<main id="main" tabindex="-1" style="outline:0">
+<section id="hero">
+  <div class="top">
+    <h1>Today, your child's account could be worth <b style="--em:3.93"><span class="g0">$1,301<small>.32</small></span><span class="g1">$310<small>.30</small></span></b></h1>
+    <div>
+      <p class="free">All from free gifts. <span class="nb">$0 from you.</span></p>
+      <p class="whose"><span class="g0">For a child born in 2025 or 2026 whose account was claimed early.</span><span class="g1">For a child born 2009 to 2024 whose account was claimed early.</span></p>
+      <a class="act" href="#claim">See how to claim one</a>
+    </div>
+  </div>
+  <div class="tools">
+    <fieldset id="who"><legend class="sr">When was your child born?</legend>
+      <label><input type="radio" name="who" id="a" checked><span>Born 2025 or 2026</span></label>
+      <label><input type="radio" name="who" id="b"><span>Born 2009 to 2024</span></label>
+    </fieldset>
+    <p class="sum"><span class="g0" id="sum0"><svg viewBox="0 0 38 4" aria-hidden="true"><path d="M2 2H37" stroke="#fff" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/></svg><b>$1,303.54 put in</b><br>Market: down $2.22</span><span class="g1" id="sum1"><svg viewBox="0 0 38 4" aria-hidden="true"><path d="M2 2H37" stroke="#fff" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/></svg><b>$303.54 put in</b><br>Market: up $6.76</span></p>
+    <div class="ranges js" id="ranges" role="group" aria-label="Time on the chart"><button type="button" data-r="7" aria-label="1 week" aria-pressed="false">1W</button><button type="button" data-r="31" aria-label="1 month" aria-pressed="false">1M</button><button type="button" data-r="0" aria-pressed="true">All</button></div>
+  </div>
+  <div class="stage g0" id="stage0" role="img" aria-label="Chart of the free gifts since July 6, 2026. On December 24, 2026 they were worth $1,301.32. $1,303.54 was put in."><div class="plot"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="rest" d="M0.0 262.4L5.8 265.9L11.7 268.3L17.5 262.0L23.4 258.9L40.9 264.5L46.8 261.8L52.6 258.9L58.5 262.9L64.3 270.3L81.9 271.3L87.7 265.3L93.6 266.2L99.4 275.0L105.3 274.6L122.8 274.4L128.7 272.7L134.5 283.2L140.4 271.7L146.2 266.8L163.7 256.0L169.6 242.7L175.4 244.2L181.3 245.3L187.1 240.8L204.7 240.9L210.5 243.5L216.4 241.4L222.2 236.3L228.1 237.7L245.6 241.3L251.5 246.4L257.3 244.8L263.2 251.1L269.0 248.2L286.5 250.3L292.4 248.0L298.2 247.8L304.1 243.0L309.9 244.5L327.5 246.9L333.3 252.2L339.2 248.7L345.0 240.8L350.9 243.7L374.3 247.8L380.1 251.4L386.0 255.9L391.8 249.6L409.4 253.0L415.2 256.3L421.1 259.6L426.9 251.0L432.7 250.3L450.3 238.7L456.1 238.7L462.0 244.2L467.8 244.8L473.7 240.6L491.2 246.6L497.1 247.8L502.9 249.3L508.8 247.9L514.6 242.2L532.2 237.1L538.0 232.9L543.9 235.1L549.7 238.3L555.6 233.6L573.1 234.1L578.9 234.3L584.8 242.4L590.6 240.2L596.5 248.7L614.0 245.3L619.9 242.8L625.7 239.0L631.6 247.9L637.4 251.9L655.0 246.8L660.8 242.2L666.7 239.7L672.5 242.3L678.4 256.0L695.9 259.6L701.8 257.5L707.6 245.2L713.5 278.2L719.3 276.0L736.8 259.1L742.7 261.7L748.5 252.1L754.4 254.5L760.2 257.6L777.8 271.5L783.6 278.9L789.5 281.0L795.3 295.3L801.2 320.3L818.7 288.7L824.6 292.3L830.4 294.4L842.1 282.8L859.6 279.5L865.5 272.4L871.3 272.6L877.2 272.4L883.0 283.2L900.6 289.9L906.4 287.0L912.3 286.7L918.1 307.7L924.0 305.8L941.5 313.5L947.4 322.0L953.2 314.9L959.1 292.2L964.9 281.7L982.5 277.5L982.5 53.6L988.3 58.4L994.2 45.9L1000.0 40.1V1000H0Z"/><path class="grid" d="M0 1000.0H1000M0 631.2H1000M0 262.4H1000"/><path class="off" d="M0.0 262.4L5.8 265.9L11.7 268.3L17.5 262.0L23.4 258.9L40.9 264.5L46.8 261.8L52.6 258.9L58.5 262.9L64.3 270.3L81.9 271.3L87.7 265.3L93.6 266.2L99.4 275.0L105.3 274.6L122.8 274.4L128.7 272.7L134.5 283.2L140.4 271.7L146.2 266.8L163.7 256.0L169.6 242.7L175.4 244.2L181.3 245.3L187.1 240.8L204.7 240.9L210.5 243.5L216.4 241.4L222.2 236.3L228.1 237.7L245.6 241.3L251.5 246.4L257.3 244.8L263.2 251.1L269.0 248.2L286.5 250.3L292.4 248.0L298.2 247.8L304.1 243.0L309.9 244.5L327.5 246.9L333.3 252.2L339.2 248.7L345.0 240.8L350.9 243.7L374.3 247.8L380.1 251.4L386.0 255.9L391.8 249.6L409.4 253.0L415.2 256.3L421.1 259.6L426.9 251.0L432.7 250.3L450.3 238.7L456.1 238.7L462.0 244.2L467.8 244.8L473.7 240.6L491.2 246.6L497.1 247.8L502.9 249.3L508.8 247.9L514.6 242.2L532.2 237.1L538.0 232.9L543.9 235.1L549.7 238.3L555.6 233.6L573.1 234.1L578.9 234.3L584.8 242.4L590.6 240.2L596.5 248.7L614.0 245.3L619.9 242.8L625.7 239.0L631.6 247.9L637.4 251.9L655.0 246.8L660.8 242.2L666.7 239.7L672.5 242.3L678.4 256.0L695.9 259.6L701.8 257.5L707.6 245.2L713.5 278.2L719.3 276.0L736.8 259.1L742.7 261.7L748.5 252.1L754.4 254.5L760.2 257.6L777.8 271.5L783.6 278.9L789.5 281.0L795.3 295.3L801.2 320.3L818.7 288.7L824.6 292.3L830.4 294.4L842.1 282.8L859.6 279.5L865.5 272.4L871.3 272.6L877.2 272.4L883.0 283.2L900.6 289.9L906.4 287.0L912.3 286.7L918.1 307.7L924.0 305.8L941.5 313.5L947.4 322.0L953.2 314.9L959.1 292.2L964.9 281.7L982.5 277.5L982.5 53.6L988.3 58.4L994.2 45.9L1000.0 40.1"/><path class="put" d="M0 262.4H5.8H11.7H17.5H23.4H40.9H46.8H52.6H58.5H64.3H81.9H87.7H93.6H99.4H105.3H122.8H128.7H134.5H140.4H146.2H163.7H169.6H175.4H181.3H187.1H204.7H210.5H216.4H222.2H228.1H245.6H251.5H257.3H263.2H269.0H286.5H292.4H298.2H304.1H309.9H327.5H333.3H339.2H345.0H350.9H374.3H380.1H386.0H391.8H409.4H415.2H421.1H426.9H432.7H450.3H456.1H462.0H467.8H473.7H491.2H497.1H502.9H508.8H514.6H532.2H538.0H543.9H549.7H555.6H573.1H578.9H584.8H590.6H596.5H614.0H619.9H625.7H631.6H637.4H655.0H660.8H666.7H672.5H678.4H695.9H701.8H707.6H713.5H719.3H736.8H742.7H748.5H754.4H760.2H777.8H783.6H789.5H795.3H801.2H818.7H824.6H830.4H842.1H859.6H865.5H871.3H877.2H883.0H900.6H906.4H912.3H918.1H924.0H941.5H947.4H953.2H959.1H964.9H982.5V38.5H988.3H994.2H1000.0"/></svg><span class="y" style="top:100.0%">$0</span><span class="y" style="top:63.1%">$500</span><span class="y" style="top:26.2%">$1,000</span><span class="x" style="left:max(12px,0.0%)">Jul</span><span class="x" style="left:max(12px,15.2%)">Aug</span><span class="x" style="left:max(12px,33.3%)">Sep</span><span class="x" style="left:max(12px,50.9%)">Oct</span><span class="x" style="left:max(12px,69.0%)">Nov</span><span class="x" style="left:max(12px,86.5%)">Dec</span><span class="lab in" style="left:0.0%;top:min(calc(28.3% + 15px),calc(100% - 26px))">$1,000 from the Treasury</span><span class="lab up" style="left:98.2%;top:calc(23.3% - 12px)">2 SpaceX shares</span><div class="lay lit"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path style="fill:url(#w0)" d="M0.0 262.4L5.8 265.9L11.7 268.3L17.5 262.0L23.4 258.9L40.9 264.5L46.8 261.8L52.6 258.9L58.5 262.9L64.3 270.3L81.9 271.3L87.7 265.3L93.6 266.2L99.4 275.0L105.3 274.6L122.8 274.4L128.7 272.7L134.5 283.2L140.4 271.7L146.2 266.8L163.7 256.0L169.6 242.7L175.4 244.2L181.3 245.3L187.1 240.8L204.7 240.9L210.5 243.5L216.4 241.4L222.2 236.3L228.1 237.7L245.6 241.3L251.5 246.4L257.3 244.8L263.2 251.1L269.0 248.2L286.5 250.3L292.4 248.0L298.2 247.8L304.1 243.0L309.9 244.5L327.5 246.9L333.3 252.2L339.2 248.7L345.0 240.8L350.9 243.7L374.3 247.8L380.1 251.4L386.0 255.9L391.8 249.6L409.4 253.0L415.2 256.3L421.1 259.6L426.9 251.0L432.7 250.3L450.3 238.7L456.1 238.7L462.0 244.2L467.8 244.8L473.7 240.6L491.2 246.6L497.1 247.8L502.9 249.3L508.8 247.9L514.6 242.2L532.2 237.1L538.0 232.9L543.9 235.1L549.7 238.3L555.6 233.6L573.1 234.1L578.9 234.3L584.8 242.4L590.6 240.2L596.5 248.7L614.0 245.3L619.9 242.8L625.7 239.0L631.6 247.9L637.4 251.9L655.0 246.8L660.8 242.2L666.7 239.7L672.5 242.3L678.4 256.0L695.9 259.6L701.8 257.5L707.6 245.2L713.5 278.2L719.3 276.0L736.8 259.1L742.7 261.7L748.5 252.1L754.4 254.5L760.2 257.6L777.8 271.5L783.6 278.9L789.5 281.0L795.3 295.3L801.2 320.3L818.7 288.7L824.6 292.3L830.4 294.4L842.1 282.8L859.6 279.5L865.5 272.4L871.3 272.6L877.2 272.4L883.0 283.2L900.6 289.9L906.4 287.0L912.3 286.7L918.1 307.7L924.0 305.8L941.5 313.5L947.4 322.0L953.2 314.9L959.1 292.2L964.9 281.7L982.5 277.5L982.5 53.6L988.3 58.4L994.2 45.9L1000.0 40.1V1000H0Z"/><path class="grid" d="M0 1000.0H1000M0 631.2H1000M0 262.4H1000" /><path class="put" d="M0 262.4H5.8H11.7H17.5H23.4H40.9H46.8H52.6H58.5H64.3H81.9H87.7H93.6H99.4H105.3H122.8H128.7H134.5H140.4H146.2H163.7H169.6H175.4H181.3H187.1H204.7H210.5H216.4H222.2H228.1H245.6H251.5H257.3H263.2H269.0H286.5H292.4H298.2H304.1H309.9H327.5H333.3H339.2H345.0H350.9H374.3H380.1H386.0H391.8H409.4H415.2H421.1H426.9H432.7H450.3H456.1H462.0H467.8H473.7H491.2H497.1H502.9H508.8H514.6H532.2H538.0H543.9H549.7H555.6H573.1H578.9H584.8H590.6H596.5H614.0H619.9H625.7H631.6H637.4H655.0H660.8H666.7H672.5H678.4H695.9H701.8H707.6H713.5H719.3H736.8H742.7H748.5H754.4H760.2H777.8H783.6H789.5H795.3H801.2H818.7H824.6H830.4H842.1H859.6H865.5H871.3H877.2H883.0H900.6H906.4H912.3H918.1H924.0H941.5H947.4H953.2H959.1H964.9H982.5V38.5H988.3H994.2H1000.0"/><path class="on" d="M0.0 262.4L5.8 265.9L11.7 268.3L17.5 262.0L23.4 258.9L40.9 264.5L46.8 261.8L52.6 258.9L58.5 262.9L64.3 270.3L81.9 271.3L87.7 265.3L93.6 266.2L99.4 275.0L105.3 274.6L122.8 274.4L128.7 272.7L134.5 283.2L140.4 271.7L146.2 266.8L163.7 256.0L169.6 242.7L175.4 244.2L181.3 245.3L187.1 240.8L204.7 240.9L210.5 243.5L216.4 241.4L222.2 236.3L228.1 237.7L245.6 241.3L251.5 246.4L257.3 244.8L263.2 251.1L269.0 248.2L286.5 250.3L292.4 248.0L298.2 247.8L304.1 243.0L309.9 244.5L327.5 246.9L333.3 252.2L339.2 248.7L345.0 240.8L350.9 243.7L374.3 247.8L380.1 251.4L386.0 255.9L391.8 249.6L409.4 253.0L415.2 256.3L421.1 259.6L426.9 251.0L432.7 250.3L450.3 238.7L456.1 238.7L462.0 244.2L467.8 244.8L473.7 240.6L491.2 246.6L497.1 247.8L502.9 249.3L508.8 247.9L514.6 242.2L532.2 237.1L538.0 232.9L543.9 235.1L549.7 238.3L555.6 233.6L573.1 234.1L578.9 234.3L584.8 242.4L590.6 240.2L596.5 248.7L614.0 245.3L619.9 242.8L625.7 239.0L631.6 247.9L637.4 251.9L655.0 246.8L660.8 242.2L666.7 239.7L672.5 242.3L678.4 256.0L695.9 259.6L701.8 257.5L707.6 245.2L713.5 278.2L719.3 276.0L736.8 259.1L742.7 261.7L748.5 252.1L754.4 254.5L760.2 257.6L777.8 271.5L783.6 278.9L789.5 281.0L795.3 295.3L801.2 320.3L818.7 288.7L824.6 292.3L830.4 294.4L842.1 282.8L859.6 279.5L865.5 272.4L871.3 272.6L877.2 272.4L883.0 283.2L900.6 289.9L906.4 287.0L912.3 286.7L918.1 307.7L924.0 305.8L941.5 313.5L947.4 322.0L953.2 314.9L959.1 292.2L964.9 281.7L982.5 277.5L982.5 53.6L988.3 58.4L994.2 45.9L1000.0 40.1"/></svg><span class="lab in" style="left:0.0%;top:min(calc(28.3% + 15px),calc(100% - 26px))">$1,000 from the Treasury</span></div><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="gift" d="M0.0 1000.0V262.4M982.5 277.5V53.6"/></svg><i class="beam" style="left:100%;top:4.0%"></i><i class="knob" style="left:100%;top:4.0%"></i><p class="tag" style="left:100%;top:4.0%"><b>$1,301.32</b>Dec 24</p></div></div>
+  <div class="stage g1" id="stage1" role="img" aria-label="Chart of the free gifts since December 21, 2026. On December 24, 2026 they were worth $310.30. $303.54 was put in."><div class="plot"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="rest" d="M0.0 59.4L333.3 68.2L666.7 39.9L1000.0 38.5V1000H0Z"/><path class="grid" d="M0 1000.0H1000M0 690.1H1000M0 380.3H1000M0 70.4H1000"/><path class="off" d="M0.0 59.4L333.3 68.2L666.7 39.9L1000.0 38.5"/><path class="put" d="M0 59.4H333.3H666.7H1000.0"/></svg><span class="y" style="top:100.0%">$0</span><span class="y" style="top:69.0%">$100</span><span class="y" style="top:38.0%">$200</span><span class="y" style="top:7.0%">$300</span><span class="x" style="left:max(12px,0.0%)">Dec 21</span><span class="x mid" style="left:33.3%">Dec 22</span><span class="x mid" style="left:66.7%">Dec 23</span><span class="x mid" style="left:100.0%">Dec 24</span><span class="lab in" style="left:0.0%;top:min(calc(6.8% + 15px),calc(100% - 26px))">2 SpaceX shares</span><div class="lay lit"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path style="fill:url(#w1)" d="M0.0 59.4L333.3 68.2L666.7 39.9L1000.0 38.5V1000H0Z"/><path class="grid" d="M0 1000.0H1000M0 690.1H1000M0 380.3H1000M0 70.4H1000" /><path class="put" d="M0 59.4H333.3H666.7H1000.0"/><path class="on" d="M0.0 59.4L333.3 68.2L666.7 39.9L1000.0 38.5"/></svg><span class="lab in" style="left:0.0%;top:min(calc(6.8% + 15px),calc(100% - 26px))">2 SpaceX shares</span></div><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="gift" d="M0.0 1000.0V59.4"/></svg><i class="beam" style="left:100%;top:3.8%"></i><i class="knob" style="left:100%;top:3.8%"></i><p class="tag" style="left:100%;top:3.8%"><b>$310.30</b>Dec 24</p></div></div>
+  <div class="notes"><p id="scale" class="js" hidden></p><p class="g1">Some children also got $250 or more from other donors.</p><p>Assumes each gift arrived on the first market day it was available and the family added nothing.</p><p>Prices at the December 24, 2026 market close.</p></div>
+  <p class="sr" id="live" aria-live="polite"></p>
+</section>
+
+<div class="tiles">
+  <section class="card later">
+    <div><h2>Also committed, not deposited yet</h2>
+      <p class="close g0">If both shares arrived today, the total would be $1,613.52.</p>
+      <p class="close g1">In this age group, the Anthropic share is only for children born 2022 to 2024.</p></div>
+    <ul>
+      <li><span class="amt">$157.05</span><div><b>One Anthropic share</b><p>From Tom Brown and Michelle Valentine. Born 2022 to 2026.</p></div></li>
+      <li><span class="amt">$155.15</span><div><b>One more SpaceX share each year</b><p>From Elon Musk. No rules published yet.</p></div></li>
+      <li><span class="amt"><small>Up to</small> $1,000</span><div><b>From some parents' employers</b><p>For eligible children.</p></div></li>
+    </ul>
+  </section>
+  <section class="card wait">
+    <div><h2>Waiting could cost years of growth.</h2><p>What $1,000 became by age 18, in the middle 18-year period. Same buying power each time.</p></div>
+    <div><div class="row"><p><span>Added at birth</span><b>$3,416</b></p><div class="track" aria-hidden="true"><i style="width:29.27%"></i><i style="width:calc(70.73% - 2px)"></i></div></div><div class="row"><p><span>Added at age 9</span><b>$2,121</b></p><div class="track" aria-hidden="true"><i style="width:29.27%"></i><i style="width:calc(32.82% - 2px)"></i></div></div>
+      <p class="key" aria-hidden="true"><i></i><span>Put in</span><i></i><span>Growth</span></p>
+      <p class="hist">Past market history, after inflation. Not a forecast.</p><a href="https://jarvisdanley.github.io/my-trump-account-tracker-preview/#lesson">See how compounding works</a></div>
+  </section>
+  <section class="card claim" id="claim">
+    <h2>How to claim one</h2>
+    <ol><li><span>Go to TrumpAccounts.gov or use the official app.</span></li><li><span>Prove who you are and claim your child's account.</span></li><li><span>Born 2025 to 2028? Ask for the $1,000. It does not come on its own.</span></li></ol>
+    <p class="still">SpaceX says more claimed accounts will get shares.</p>
+    <a class="act" href="https://trumpaccounts.gov/">Go to TrumpAccounts.gov</a>
+  </section>
+</div>
+<nav class="more" aria-label="Learn more"><a href="https://jarvisdanley.github.io/my-trump-account-tracker-preview/#what-is">What is a Trump Account?</a><a href="https://jarvisdanley.github.io/my-trump-account-tracker-preview/#claim">How to claim one</a><a href="https://jarvisdanley.github.io/my-trump-account-tracker-preview/#learn">Who is giving</a><a href="https://jarvisdanley.github.io/my-trump-account-tracker-preview/#questions">Questions and true or false</a></nav>
+</main>
+<footer><p>My Trump Account Tracker is an independent educational site. It is not run or approved by the U.S. government.</p><p>Estimate only. Not investment advice.</p><p>Prices: Google Finance. December 24, 2026.</p></footer>
+<script>
+(() => {
+'use strict';
+const D = {"start":"2026-07-06","rows":[[[0,100000,100000,100000,"$1,000 from the Treasury"],[1,99514,100000,0,""],[2,99197,100000,0,""],[3,100045,100000,0,""],[4,100475,100000,0,""],[7,99717,100000,0,""],[8,100079,100000,0,""],[9,100464,100000,0,""],[10,99932,100000,0,""],[11,98926,100000,0,""],[14,98790,100000,0,""],[15,99604,100000,0,""],[16,99480,100000,0,""],[17,98281,100000,0,""],[18,98338,100000,0,""],[21,98372,100000,0,""],[22,98598,100000,0,""],[23,97173,100000,0,""],[24,98733,100000,0,""],[25,99401,100000,0,""],[28,100859,100000,0,""],[29,102669,100000,0,""],[30,102465,100000,0,""],[31,102307,100000,0,""],[32,102918,100000,0,""],[35,102906,100000,0,""],[36,102556,100000,0,""],[37,102838,100000,0,""],[38,103540,100000,0,""],[39,103347,100000,0,""],[42,102861,100000,0,""],[43,102160,100000,0,""],[44,102386,100000,0,""],[45,101527,100000,0,""],[46,101922,100000,0,""],[49,101640,100000,0,""],[50,101945,100000,0,""],[51,101968,100000,0,""],[52,102624,100000,0,""],[53,102420,100000,0,""],[56,102092,100000,0,""],[57,101380,100000,0,""],[58,101855,100000,0,""],[59,102918,100000,0,""],[60,102533,100000,0,""],[64,101968,100000,0,""],[65,101493,100000,0,""],[66,100882,100000,0,""],[67,101729,100000,0,""],[70,101276,100000,0,""],[71,100822,100000,0,""],[72,100380,100000,0,""],[73,101536,100000,0,""],[74,101638,100000,0,""],[77,103214,100000,0,""],[78,103203,100000,0,""],[79,102466,100000,0,""],[80,102375,100000,0,""],[81,102954,100000,0,""],[84,102137,100000,0,""],[85,101979,100000,0,""],[86,101774,100000,0,""],[87,101956,100000,0,""],[88,102727,100000,0,""],[91,103430,100000,0,""],[92,103997,100000,0,""],[93,103702,100000,0,""],[94,103260,100000,0,""],[95,103906,100000,0,""],[98,103838,100000,0,""],[99,103804,100000,0,""],[100,102704,100000,0,""],[101,102999,100000,0,""],[102,101854,100000,0,""],[105,102307,100000,0,""],[106,102648,100000,0,""],[107,103169,100000,0,""],[108,101967,100000,0,""],[109,101423,100000,0,""],[112,102115,100000,0,""],[113,102727,100000,0,""],[114,103067,100000,0,""],[115,102716,100000,0,""],[116,100856,100000,0,""],[119,100369,100000,0,""],[120,100663,100000,0,""],[121,102330,100000,0,""],[122,97851,100000,0,""],[123,98146,100000,0,""],[126,100448,100000,0,""],[127,100096,100000,0,""],[128,101389,100000,0,""],[129,101060,100000,0,""],[130,100652,100000,0,""],[133,98758,100000,0,""],[134,97761,100000,0,""],[135,97477,100000,0,""],[136,95538,100000,0,""],[137,92148,100000,0,""],[140,96423,100000,0,""],[141,95935,100000,0,""],[142,95663,100000,0,""],[144,97228,100000,0,""],[147,97681,100000,0,""],[148,98645,100000,0,""],[149,98611,100000,0,""],[150,98645,100000,0,""],[151,97182,100000,0,""],[154,96264,100000,0,""],[155,96661,100000,0,""],[156,96706,100000,0,""],[157,93860,100000,0,""],[158,94117,100000,0,""],[161,93069,100000,0,""],[162,91909,100000,0,""],[163,92876,100000,0,""],[164,95949,100000,0,""],[165,97372,100000,0,""],[168,128306,130354,30354,"2 SpaceX shares"],[169,127647,130354,0,""],[170,129344,130354,0,""],[171,130132,130354,0,""]],[[168,30354,30354,30354,"2 SpaceX shares"],[169,30070,30354,0,""],[170,30982,30354,0,""],[171,31030,30354,0,""]]],"key":"\u003csvg viewBox=\"0 0 38 4\" aria-hidden=\"true\">\u003cpath d=\"M2 2H37\" stroke=\"#fff\" stroke-width=\"2\" stroke-dasharray=\"2 6\" stroke-linecap=\"round\"/>\u003c/svg>"};      // cents, straight from the engine
+const $ = id => document.getElementById(id), START = Date.parse(D.start + 'T00:00:00Z'), DAY = 864e5;
+const still = matchMedia('(prefers-reduced-motion: reduce)'), LIVE = $('live');
+const money = c => '$' + (c / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const usd = c => c % 100 ? money(c) : '$' + (c / 100).toLocaleString('en-US');
+const M = 'January February March April May June July August September October November December'.split(' ');
+const cal = d => new Date(START + d * DAY), short = d => `${M[cal(d).getUTCMonth()].slice(0, 3)} ${cal(d).getUTCDate()}`, long = d => `${M[cal(d).getUTCMonth()]} ${cal(d).getUTCDate()}, ${cal(d).getUTCFullYear()}`;
+let g = 0, range = 0, rows, geo, at, glide = 0;
+
+/* chart() is the twin of chart() in build.py, which writes the same picture into the page for readers without JavaScript. A test compares them. */
+function scale(rows, zoom) {
+  const all = rows.flatMap(r => [r[1], r[2]].concat(r[3] && r !== rows[0] ? [r[1] - r[3]] : [])), mx = Math.max(...all), mn = zoom ? Math.min(...all) : 0;
+  let step = 0;
+  for (let e = 1; !step; e *= 10) for (const s of [100, 200, 500]) if (!step && Math.max(mx - mn, mx * .02) / (s * e) <= 4) step = s * e;
+  let lo = Math.floor(mn / step) * step;
+  while (lo > 0 && rows[0][3] && mn - lo < (mx - lo) * .25 + 1) lo -= step;      // room under the line for the first gift's name
+  return {lo, hi: mx + (mx - lo) * .04, step};
+}
+function ticks(rows, X) {
+  const a = rows[0][0], b = rows[rows.length - 1][0], out = [];
+  if (b - a <= 45) {
+    for (const r of [...rows].reverse()) { const x = X(r[0]); if (!out.length || out[0][0] - x >= 215 && (x >= 80 || out[0][0] >= 330)) out.unshift([x, short(r[0]), x >= 80]); }
+    return out;
+  }
+  const every = [1, 2, 3, 6, 12, 24, 36].find(n => (b - a) / 30.4 / n <= 6) || 72, from = cal(a);
+  for (let n = 0; ; n++) {
+    const t = Date.UTC(from.getUTCFullYear(), from.getUTCMonth() + n, 1), d = Math.max(a, Math.round((t - START) / DAY)), m = new Date(t).getUTCMonth(), y = new Date(t).getUTCFullYear();
+    if (d > b) return out;
+    if (every < 12 ? m % every : m || y % (every / 12)) continue;
+    if (!out.length || X(d) - out[out.length - 1][0] >= 100) out.push([X(d), m ? M[m].slice(0, 3) : String(y), false]);
+  }
+}
+function chart(rows, zoom) {
+  const {lo, hi, step} = scale(rows, zoom), a = rows[0][0], span = Math.max(1, rows[rows.length - 1][0] - a), f = v => v.toFixed(1);
+  const X = d => (d - a) / span * 1000, Y = v => (hi - v) / (hi - lo) * 1000;
+  const pts = [], gifts = [];
+  let put = `M0 ${f(Y(rows[0][2]))}`;
+  rows.forEach((r, i) => {
+    if (i && r[3]) pts.push([r[0], r[1] - r[3]]);
+    pts.push([r[0], r[1]]);
+    if (i) put += `H${f(X(r[0]))}` + (r[2] === rows[i - 1][2] ? '' : `V${f(Y(r[2]))}`);
+    if (r[3]) gifts.push({x: X(r[0]), day: r[0], from: r[1] - r[3], to: r[1], name: r[4]});
+  });
+  const line = 'M' + pts.map(p => `${f(X(p[0]))} ${f(Y(p[1]))}`).join('L'), area = `${line}V1000H0Z`;
+  let grid = '', side = '', labIn = '', labUp = '', bars = '';
+  for (let v = lo; v <= hi; v += step) { grid += `M0 ${f(Y(v))}H1000`; side += `<span class="y" style="top:${f(Y(v) / 10)}%">${usd(v)}</span>`; }
+  for (const t of ticks(rows, X)) side += `<span class="x${t[2] ? ' mid' : ''}" style="left:${t[2] ? '' : 'max(12px,'}${f(t[0] / 10)}%${t[2] ? '' : ')'}">${t[1]}</span>`;
+  const wet = gifts.filter(s => s.x < 450), near0 = rows.filter(r => wet.length && X(r[0]) >= wet[0].x && X(r[0]) <= wet[wet.length - 1].x + 680);
+  let under = 0;
+  for (const s of gifts) {
+    if (s.from >= lo) bars += `M${f(s.x)} ${f(Y(s.from))}V${f(Y(s.to))}`;
+    if (s.x < 450) {      // beside the bar, in the water
+      labIn += `<span class="lab in" style="left:${f(s.x / 10)}%;top:min(calc(${f(Math.max(...near0.map(r => Y(Math.min(r[1], r[2])))) / 10)}% + ${15 + 26 * under}px),calc(100% - ${26 * (wet.length - under++)}px))">${s.name}</span>`;
+    } else {              // before the bar, above the water
+      const near = rows.filter(r => r[0] < s.day && X(r[0]) >= s.x - 450);
+      labUp += `<span class="lab up" style="left:${f(s.x / 10)}%;top:calc(${f(Math.min(...near.map(r => Y(Math.max(r[1], r[2])))) / 10)}% - 12px)">${s.name}</span>`;
+    }
+  }
+  const end = rows[rows.length - 1], id = zoom ? 'z' : 'w', svg = s => `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
+  const html = `<div class="plot">${svg(`${zoom ? '' : `<path class="rest" d="${area}"/>`}<path class="grid" d="${grid}"/><path class="off" d="${line}"/><path class="put" d="${put}"/>`)}${side}${labIn}${labUp}`
+    + `<div class="lay lit">${svg(`<path style="fill:url(#${id}${g})" d="${area}"/><path class="grid" d="${grid}" ${zoom ? 'style="stroke:#fff"' : ''}/><path class="put" d="${put}"${zoom ? ' style="stroke:#fff"' : ''}/><path class="on" d="${line}"/>`)}${labIn}</div>`
+    + `${svg(`<path class="gift" d="${bars}"/>`)}<i class="beam" style="left:100%;top:${f(Y(end[1]) / 10)}%"></i><i class="knob" style="left:100%;top:${f(Y(end[1]) / 10)}%"></i>`
+    + `<p class="tag" style="left:100%;top:${f(Y(end[1]) / 10)}%"><b>${money(end[1])}</b>${short(end[0])}</p></div>`;
+  return {html, X, Y, lo};
+}
+
+const change = r => { const c = r[1] - r[2]; return c > 0 ? `up ${money(c)}` : c < 0 ? `down ${money(-c)}` : '$0'; };
+const stage = () => $('stage' + g), q = s => stage().querySelector(s);
+function mark(i, x) {      // x in thousandths; while the light moves it can sit between two days
+  at = i;
+  const r = rows[i], px = (x === undefined ? geo.X(r[0]) : x) / 10, y = geo.Y(r[1]) / 10, W = q('.plot').clientWidth, room = 54 / W * 100;
+  q('.lit').style.setProperty('--cut', 100 - px + (px > 99.9 ? -2 : 0) + '%');
+  for (const s of ['.beam', '.knob']) { q(s).style.left = px + '%'; q(s).style.top = y + '%'; }
+  const t = q('.tag');
+  t.innerHTML = `<b>${money(r[1])}</b>${short(r[0])}`; t.style.left = Math.max(room, px) + '%'; t.style.top = y + '%';
+  const b = t.getBoundingClientRect();
+  stage().querySelectorAll('.lab.up,.y').forEach(e => { const o = e.getBoundingClientRect(); e.style.visibility = o.left < b.right + 4 && o.right > b.left - 4 && o.top < b.bottom + 2 && o.bottom > b.top - 2 ? 'hidden' : ''; });
+  $('sum' + g).innerHTML = D.key + `<b>${money(r[2])} put in</b><br>Market: ${change(r)}`;
+  const s = stage();
+  s.setAttribute('aria-valuemax', rows.length - 1); s.setAttribute('aria-valuenow', i);
+  s.setAttribute('aria-valuetext', `${long(r[0])}. ${money(r[1])}. ${money(r[2])} put in. Market change: ${change(r)}.${r[3] ? ` Gift this day: ${r[4]}.` : ''}`);
+}
+function draw() {
+  cancelAnimationFrame(glide);
+  const all = D.rows[g], last = all[all.length - 1][0];
+  document.querySelectorAll('#ranges button').forEach(b => { b.hidden = b.dataset.r === '31' && last - all[0][0] <= 7; if (b.hidden && range === 31) range = 7; });
+  document.querySelectorAll('#ranges button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === range));
+  rows = range ? all.filter(r => r[0] >= last - range) : all;
+  geo = chart(rows, range > 0);
+  stage().innerHTML = geo.html;
+  $('scale').hidden = !range; $('scale').innerHTML = `<b>Closer look: the scale starts at ${usd(geo.lo)}.</b>`;
+  mark(rows.length - 1);
+}
+const say = () => { LIVE.textContent = stage().getAttribute('aria-valuetext') + (range ? ' ' + $('scale').textContent : ''); };
+const find = e => { const b = q('.plot').getBoundingClientRect(), x = Math.max(0, Math.min(1000, (e.clientX - b.left) / b.width * 1000)); return rows.reduce((n, r, i) => Math.abs(geo.X(r[0]) - x) < Math.abs(geo.X(rows[n][0]) - x) ? i : n, 0); };
+const show = i => { cancelAnimationFrame(glide); mark(Math.max(0, Math.min(rows.length - 1, i))); };
+[0, 1].forEach(k => {
+  const s = $('stage' + k);
+  s.setAttribute('role', 'slider'); s.tabIndex = 0; s.setAttribute('aria-valuemin', 0);
+  s.setAttribute('aria-label', 'Value of the free gifts on any day. Use the arrow keys.');
+  s.addEventListener('pointerdown', e => { if (!e.button) { if (e.pointerType !== 'mouse') s.setPointerCapture(e.pointerId); show(find(e)); } });
+  s.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) show(find(e)); });
+  s.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(rows.length - 1); });
+  s.addEventListener('blur', () => show(rows.length - 1));
+  s.addEventListener('keydown', e => {
+    const to = {ArrowLeft: at - 1, ArrowDown: at - 1, ArrowRight: at + 1, ArrowUp: at + 1, PageDown: at - 20, PageUp: at + 20, Home: 0, End: rows.length - 1}[e.key];
+    if (to !== undefined) { e.preventDefault(); show(to); }
+  });
+});
+const pick = () => { g = $('b').checked ? 1 : 0; document.body.classList.toggle('b', g === 1); range = 0; draw(); };
+$('who').addEventListener('change', () => { pick(); say(); });
+$('ranges').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { range = +b.dataset.r; draw(); say(); } });
+new ResizeObserver(() => { if (geo) mark(at); }).observe($('hero'));
+
+const menu = open => { $('header').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); $('menu').textContent = open ? 'Close' : 'Menu'; };
+$('menu').addEventListener('click', () => menu(!$('header').classList.contains('open')));
+$('nav').addEventListener('click', () => menu(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('header').classList.contains('open')) { menu(false); $('menu').focus(); } });
+
+pick();
+if (!still.matches) {      // on arrival the light crosses the chart once, reading real days as it goes
+  const t0 = performance.now();
+  const run = now => {
+    const k = Math.min(1, Math.max(0, (now - t0 - 200) / 1700)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, x = 1000 * e;
+    let i = 0; while (i < rows.length - 1 && geo.X(rows[i + 1][0]) <= x) i++;
+    if (k < 1) { mark(i, x); glide = requestAnimationFrame(run); } else mark(rows.length - 1);
+  };
+  glide = requestAnimationFrame(run);
+}
+})();
+
+</script>
+</body>
+</html>
