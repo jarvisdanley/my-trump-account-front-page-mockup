@@ -96,13 +96,13 @@ fieldset input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
 .tiles{padding:16px;max-width:1720px;margin-inline:auto;display:grid;gap:16px}
 .card{border-radius:32px;padding:clamp(28px,3.4vw,52px);display:grid;grid-template-columns:5fr 7fr;gap:24px 64px;align-items:start;scroll-margin-top:calc(var(--bar) + 16px)}
 .later{border:2px dashed var(--water)}
-.later ul{list-style:none;padding:0}
-.later li{display:grid;grid-template-columns:168px 1fr;gap:0 20px;padding:18px 0;border-top:2px dashed #a9c6e6;align-items:baseline}
-.later li:first-child{border:0;padding-top:4px}
-.later .amt{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
-.later .amt small{font-size:19px;letter-spacing:-.01em}
-.later li b{display:block;font-size:21px;line-height:1.3;letter-spacing:-.01em}
-.later li p{font-size:18px;line-height:1.4}
+:is(.later,.given) ul{list-style:none;padding:0}
+:is(.later,.given) li{display:grid;grid-template-columns:168px 1fr;gap:0 20px;padding:18px 0;border-top:2px dashed #a9c6e6;align-items:baseline}
+:is(.later,.given) li:first-child{border:0;padding-top:4px}
+:is(.later,.given) .amt{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+:is(.later,.given) .amt small{font-size:19px;letter-spacing:-.01em}
+:is(.later,.given) li b{display:block;font-size:21px;line-height:1.3;letter-spacing:-.01em}
+:is(.later,.given) li p{font-size:18px;line-height:1.4}
 .close{margin-top:16px;max-width:24em;text-wrap:pretty}
 
 .wait{background:var(--sky);color:var(--navy);align-items:center}
@@ -168,7 +168,7 @@ footer p{max-width:46em}footer p+p{margin-top:4px}
   .tiles{padding:10px;gap:10px}
   .card{border-radius:26px;padding:26px 22px;gap:16px}
   h2{font-size:32px;line-height:1.06}
-  .later li{grid-template-columns:1fr;padding:14px 0}.later .amt{font-size:28px}.later li b{font-size:19px}.close{margin-top:10px}
+  :is(.later,.given) li{grid-template-columns:1fr;padding:14px 0}:is(.later,.given) .amt{font-size:28px}:is(.later,.given) li b{font-size:19px}.close{margin-top:10px}
   .wait{gap:20px}.wait h2+p{margin-top:12px}.track{height:36px}.row b{font-size:28px}.row+.row{margin-top:12px}
   .claim ol{grid-template-columns:1fr;gap:0}
   .claim li{display:grid;grid-template-columns:44px 1fr;align-items:center;border-top:2px solid var(--line);padding:16px 0;font-size:19px}
@@ -182,11 +182,16 @@ footer p{max-width:46em}footer p+p{margin-top:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){fieldset input:checked+span,.ranges [aria-pressed=true]{outline:3px solid}}
 @media print{header{position:static}.menu,#nav,.act,.ranges{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}}
+.given{background:var(--blue);color:#fff}
+.given li{border-top:2px solid rgb(255 255 255/.32)!important}.given li:first-child,.b .given li.two{border-top:0!important;padding-top:4px}
+.given li.g1,.b .given li.g0{display:none}.b .given li.g1{display:grid}
+.given a{display:inline-block;line-height:44px;margin-top:6px;font-weight:600}.given :focus-visible{outline-color:#fff}
 .claim .still{margin:18px 0 0;font-weight:600}
 </style>
 <noscript><style>
 .js{display:none!important}
 body:has(#b:checked) .g0{display:none}body:has(#b:checked) .g1{display:inline}body:has(#b:checked) :is(p,div).g1{display:block}
+body:has(#b:checked) .given li.g0{display:none}body:has(#b:checked) .given li.g1{display:grid}
 @media(max-width:860px){#nav{display:flex!important;position:static!important;grid-area:3/1/4/3!important;flex-flow:row wrap!important;gap:0 20px!important;padding:0!important;box-shadow:none!important}#nav a{font-size:17px!important;line-height:44px!important}.bar{height:auto!important;grid-template-rows:44px 26px auto!important}header{position:static!important}}
 </style></noscript>
 </head>
@@ -225,6 +230,19 @@ body:has(#b:checked) .g0{display:none}body:has(#b:checked) .g1{display:inline}bo
 </section>
 
 <div class="tiles">
+  <section class="card given" id="given">
+    <div><h2>Already committed and deposited</h2>
+      <p class="close g0">Together, these are worth the $1,301.32 at the top of this page.</p>
+      <p class="close g1">The first two make up the $310.30 at the top of this page. The others went to some children.</p>
+      <a href="https://jarvisdanley.github.io/my-trump-account-tracker-preview/#learn">See everyone who is giving</a></div>
+    <ul>
+      <li class="g0"><span class="amt">$1,000</span><div><b>From the U.S. Treasury</b><p>Invested in the stock market. Now worth $991.02.</p></div></li>
+      <li class="two"><span class="amt">$155.15</span><div><b>One SpaceX share</b><p>From SpaceX.</p></div></li>
+      <li><span class="amt">$155.15</span><div><b>One SpaceX share</b><p>From Elon Musk.</p></div></li>
+      <li class="g1"><span class="amt">$250</span><div><b>From Michael and Susan Dell</b><p>Born 2016 to 2024, in certain ZIP codes or on military bases.</p></div></li>
+      <li class="g1"><span class="amt">$155.15</span><div><b>One SpaceX share</b><p>From Gwynne and Robert Shotwell. Born 2009 to 2015, in certain ZIP codes.</p></div></li>
+    </ul>
+  </section>
   <section class="card later">
     <div><h2>Also committed, not deposited yet</h2>
       <p class="close g0">If both shares arrived today, the total would be $1,613.52.</p>
